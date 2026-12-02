@@ -29,7 +29,7 @@ app.get("/bolygok", async (req, res) => {
  
 });
   
-app.delete("/torles", async (req, res) => {
+app.delete("/torles/:id", async (req, res) => {
     try {
         const id = req.query.bolygo_id;
 
