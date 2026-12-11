@@ -32,9 +32,7 @@ app.get("/api/zenekarok", async (req, res) => {
     }
 });
 
-app.listen(PORT, () => {
-    console.log("A szerver fut: http://localhost:" + PORT);
-});
+
 
 app.post("/api/ujzenekar", async (req, res) => {
     try {
@@ -45,15 +43,18 @@ app.post("/api/ujzenekar", async (req, res) => {
         }
 
         const [eredmeny] = await pool.query(
-            "INSERT INTO zenekar (nev, stilus_id, orszag, varos, aktiv_evek, tagok, legsikeresebb_album, kep_url) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+            "INSERT INTO zenekarok (nev, stilus_id, orszag, varos, aktiv_evek, tagok, legsikeresebb_album, kep_url) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
             [nev, stilus_id, orszag, varos, aktiv_evek, tagok, legsikeresebb_album, kep_url]
         );
 
         res.status(201).json({ id: eredmeny.insertId });
 
     } catch (hiba) {
-        console.log(hiba);
-        res.status(500).json({ hiba: "Adatbázis hiba" });
+        console.error("ADATBÁZIS HIBA:", hiba);
+        res.status(500).json({
+            hiba: hiba.message,
+            kod: hiba.code
+        });
     }
 });
 
@@ -65,4 +66,7 @@ app.get("/api/stilus", async (req, res) => {
         console.log(hiba);
         res.status(500).json({ hiba: "Adatbázis hiba" });
     }
+});
+app.listen(PORT, () => {
+    console.log("A szerver fut: http://localhost:" + PORT);
 });
